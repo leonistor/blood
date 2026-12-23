@@ -234,3 +234,26 @@ test "pat view binds: CFG emits deterministic Lend of VariantField" {
     assert ib.cfg.closures.rows.len() == 1
     assert !pv_has_variant_lend(ib.cfg.closures.rows[0].body)
 }
+test "pat view binds: calls returning Option<view T> and view-holding structs promote payloads" {
+    let pre = """
+        struct DocBox { items: std.Vec<u64> }
+        enum Val { Doc(DocBox), Leaf(u64), Null }
+        struct ValHit { v: view u64 }
+        fn first_item(d: DocBox) -> std.Option<view u64> {
+            if std.Vec.len<u64>(d.items) == 0u64 { return std.Option.None }
+            std.Option.Some { value: d.items.items[0] }
+        }
+        fn wrap_item(d: DocBox) -> ValHit { ValHit { v: d.items.items[0] } }
+
+        """
+    let errs = 0u64
+    pv_chk(mut errs, "call_opt_view", pv("${pre}fn f(v: Val) -> std.Option<view u64> { match v { Val.Doc(d) => first_item(d), Val.Leaf(n) => std.Option.Some { value: n }, Val.Null => std.Option.None } }", ".f")?, "accepted")
+    pv_chk(mut errs, "call_opt_view_from", pv("${pre}fn f(v: Val) -> std.Option<view u64> from { v } { match v { Val.Doc(d) => first_item(d), Val.Leaf(n) => std.Option.Some { value: n }, Val.Null => std.Option.None } }", ".f")?, "accepted")
+    pv_chk(mut errs, "call_opt_view_param", pv("${pre}fn f(v: view Val) -> std.Option<view u64> { match v { Val.Doc(d) => first_item(d), Val.Leaf(n) => std.Option.Some { value: n }, Val.Null => std.Option.None } }", ".f")?, "accepted")
+    pv_chk(mut errs, "call_struct_view", pv("${pre}fn f(v: Val) -> std.Option<ValHit> { match v { Val.Doc(d) => std.Option.Some { value: wrap_item(d) }, _ => std.Option.None } }", ".f")?, "accepted")
+    pv_chk(mut errs, "call_nested_opt_view", pv("${pre}fn f(o: std.Option<Val>) -> std.Option<view u64> { match o { std.Option.Some { value: Val.Doc(d) } => first_item(d), _ => std.Option.None } }", ".f")?, "accepted")
+    pv_chk(mut errs, "esc_local_scrutinee", pv("${pre}fn f() -> std.Option<view u64> { let v = Val.Null; match v { Val.Doc(d) => first_item(d), Val.Leaf(n) => std.Option.Some { value: n }, Val.Null => std.Option.None } }", ".f")?, "view_escapes")
+    pv_chk(mut errs, "esc_wrong_from", pv("${pre}fn f(a: Val, b: Val) -> std.Option<view u64> from { a } { match b { Val.Doc(d) => first_item(d), _ => std.Option.None } }", ".f")?, "view_escapes")
+    pv_chk(mut errs, "live_view_overwrite", pv("${pre}fn f(mut v: Val) -> bool { match v { Val.Doc(d) => { let hit = first_item(d); v = Val.Null; hit is std.Option.Some }, _ => false } }", ".f")?, "live_view")
+    if errs != 0u64 { fail PvMismatch { msg: "call opt view" } }
+}
