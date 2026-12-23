@@ -47,3 +47,16 @@ Set `BLOOD_STD_STORE=0` (or empty) to disable mounting the sealed `std-store`; a
 - **Zero `unsafe`:** none in `.blood`; clone heap owners explicitly with `.clone()` (no `/// hand:` boilerplate stamps; log systemic gaps as GitHub `pain` issues).
 - **Outside judges & drift:** verify LLVM emitter changes with real `clang` / `wasm-ld`, parser changes on the full repo, and runtime/allocator changes under `BLOOD_RT_SCRUB=1 BLOOD_RT_NOCACHE=1`. Run `compiler/drive/skill_drift_tests.blood` and `skills/blood/check-examples` when changing a verb, diagnostic code, or taught form.
 - **Ledgers & grep safety:** file a GitHub `pain` issue before working around Blood friction or duplication; note deletion triggers inline with `compat: expires: YYYY-MM-DD (#N)` (and a `debt` issue) when adding temporary migration glue. Never run unignored `grep -r` from repo root without excluding `target/` (prefer `rg` or name `std/ compiler/ pkg/ apps/`).
+
+## Vocabulary
+
+Generated from `vocabulary.json` with `vocab table --write AGENTS.md`; `vocab check` and `vocab table --check AGENTS.md` guard the corpus and this table. Keep exceptions as reasoned `allow` entries in `vocabulary.json`, never as exemptions here. The full naming grammar lives in `docs/lexicon.md`.
+
+| canonical | means | retires | notes |
+| --- | --- | --- | --- |
+| **options** | defaulted, per-call choices; spelled out in public APIs | *opts* | lexicon §7: spell out Options, never Opts |
+| **config** | long-lived operational settings; spelled out in public APIs | *cfg* | lexicon §7: spell out Config, never Cfg |
+| **context** | explicit request-scoped information, never hidden services | *ctx* | lexicon §7: spell out Context, never Ctx |
+| **view** | borrowed lookup result; (target) lending needs no extra word | *get_view* | lexicon §9 clean-up #2; live std API kept by allow until the rename lands |
+| **clone** | explicit independent copy of the same type | *get_cloned* | lexicon §9 clean-up #2; replace with get(k).cloned() when the API lands |
+| **find_byte** | one optional byte search, never a sentinel offset | *find_byte_opt* | lexicon §9 clean-up #3 |

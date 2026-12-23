@@ -1,0 +1,73 @@
+{
+  "corpus": [
+    "AGENTS.md",
+    "docs/README.md",
+    "docs/guide/*.md",
+    "docs/compiler-workflow.md",
+    "skills/blood/SKILL.md"
+  ],
+  "exclude": [
+    "AGENTS.md",
+    "docs/guide/naming.md"
+  ],
+  "terms": [
+    {
+      "canonical": "options",
+      "means": "defaulted, per-call choices; spelled out in public APIs",
+      "retires": ["opts"],
+      "notes": "lexicon §7: spell out Options, never Opts"
+    },
+    {
+      "canonical": "config",
+      "means": "long-lived operational settings; spelled out in public APIs",
+      "retires": ["cfg"],
+      "notes": "lexicon §7: spell out Config, never Cfg"
+    },
+    {
+      "canonical": "context",
+      "means": "explicit request-scoped information, never hidden services",
+      "retires": ["ctx"],
+      "notes": "lexicon §7: spell out Context, never Ctx"
+    },
+    {
+      "canonical": "view",
+      "means": "borrowed lookup result; (target) lending needs no extra word",
+      "retires": ["get_view"],
+      "notes": "lexicon §9 clean-up #2; live std API kept by allow until the rename lands"
+    },
+    {
+      "canonical": "clone",
+      "means": "explicit independent copy of the same type",
+      "retires": ["get_cloned"],
+      "notes": "lexicon §9 clean-up #2; replace with get(k).cloned() when the API lands"
+    },
+    {
+      "canonical": "find_byte",
+      "means": "one optional byte search, never a sentinel offset",
+      "retires": ["find_byte_opt"],
+      "notes": "lexicon §9 clean-up #3"
+    }
+  ],
+  "allow": [
+    {
+      "phrase": "opts in",
+      "reason": "ordinary English verb in prose, not the abbreviated Options type"
+    },
+    {
+      "phrase": "opts into",
+      "reason": "ordinary English verb in prose, not the abbreviated Options type"
+    },
+    {
+      "phrase": "caps, cfg",
+      "reason": "live tui.Runtime.new signature in the UI guide card; rename when the API lands"
+    },
+    {
+      "phrase": "get_view",
+      "reason": "live std Map/Vec API name documented in agent contracts until the (target) lookup rename lands"
+    },
+    {
+      "phrase": "get_cloned",
+      "reason": "live std Map/Vec API name documented in agent contracts until the (target) lookup rename lands"
+    }
+  ]
+}
