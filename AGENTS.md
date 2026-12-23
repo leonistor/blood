@@ -50,13 +50,10 @@ Set `BLOOD_STD_STORE=0` (or empty) to disable mounting the sealed `std-store`; a
 
 ## Vocabulary
 
-Generated from `vocabulary.json` with `vocab table --write AGENTS.md`; `vocab check` and `vocab table --check AGENTS.md` guard the corpus and this table. Keep exceptions as reasoned `allow` entries in `vocabulary.json`, never as exemptions here. The full naming grammar lives in `docs/lexicon.md`.
+Generated from `vocabulary.json` with `vocab table --write AGENTS.md`; `vocab check` and `vocab table --check AGENTS.md` guard the corpus and this table. Keep exceptions as reasoned `allow` entries in `vocabulary.json`, never as exemptions here. This file is excluded from `corpus` because it names the retired words. Until a rename lands, call today's API name; `docs/lexicon.md` pairs live APIs with planned ones.
 
 | canonical | means | retires | notes |
 | --- | --- | --- | --- |
 | **options** | defaulted, per-call choices; spelled out in public APIs | *opts* | lexicon §7: spell out Options, never Opts |
 | **config** | long-lived operational settings; spelled out in public APIs | *cfg* | lexicon §7: spell out Config, never Cfg |
-| **context** | explicit request-scoped information, never hidden services | *ctx* | lexicon §7: spell out Context, never Ctx |
-| **view** | borrowed lookup result; (target) lending needs no extra word | *get_view* | lexicon §9 clean-up #2; live std API kept by allow until the rename lands |
-| **clone** | explicit independent copy of the same type | *get_cloned* | lexicon §9 clean-up #2; replace with get(k).cloned() when the API lands |
-| **find_byte** | one optional byte search, never a sentinel offset | *find_byte_opt* | lexicon §9 clean-up #3 |
+| **context** | explicit request-scoped information, never hidden services | *ctx* | lexicon §7: spell out Context, never Ctx; not covered by blood lint today |

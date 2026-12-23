@@ -1,14 +1,14 @@
 {
   "corpus": [
-    "AGENTS.md",
     "docs/README.md",
-    "docs/guide/*.md",
+    "docs/blood-style.md",
     "docs/compiler-workflow.md",
+    "docs/guide/*.md",
+    "docs/lexicon.md",
     "skills/blood/SKILL.md"
   ],
   "exclude": [
-    "AGENTS.md",
-    "docs/guide/naming.md"
+    "AGENTS.md"
   ],
   "terms": [
     {
@@ -27,25 +27,7 @@
       "canonical": "context",
       "means": "explicit request-scoped information, never hidden services",
       "retires": ["ctx"],
-      "notes": "lexicon §7: spell out Context, never Ctx"
-    },
-    {
-      "canonical": "view",
-      "means": "borrowed lookup result; (target) lending needs no extra word",
-      "retires": ["get_view"],
-      "notes": "lexicon §9 clean-up #2; live std API kept by allow until the rename lands"
-    },
-    {
-      "canonical": "clone",
-      "means": "explicit independent copy of the same type",
-      "retires": ["get_cloned"],
-      "notes": "lexicon §9 clean-up #2; replace with get(k).cloned() when the API lands"
-    },
-    {
-      "canonical": "find_byte",
-      "means": "one optional byte search, never a sentinel offset",
-      "retires": ["find_byte_opt"],
-      "notes": "lexicon §9 clean-up #3"
+      "notes": "lexicon §7: spell out Context, never Ctx; not covered by blood lint today"
     }
   ],
   "allow": [
@@ -58,16 +40,20 @@
       "reason": "ordinary English verb in prose, not the abbreviated Options type"
     },
     {
+      "phrase": "opts a repository into",
+      "reason": "ordinary English verb in prose, not the abbreviated Options type"
+    },
+    {
       "phrase": "caps, cfg",
-      "reason": "live tui.Runtime.new signature in the UI guide card; rename when the API lands"
+      "reason": "live tui.Runtime.new parameter name in the UI guide card; rename when the API lands"
     },
     {
-      "phrase": "get_view",
-      "reason": "live std Map/Vec API name documented in agent contracts until the (target) lookup rename lands"
+      "phrase": "not `Opts`, `Cfg`, or `Ctx`",
+      "reason": "guide card quoting the banned abbreviations as a warning, not using them as names"
     },
     {
-      "phrase": "get_cloned",
-      "reason": "live std Map/Vec API name documented in agent contracts until the (target) lookup rename lands"
+      "phrase": "never `Opts`, `Cfg`, or `Ctx`",
+      "reason": "lexicon stating the ban on the abbreviations, not using them as names"
     }
   ]
 }
